@@ -393,7 +393,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 <section id="sport" hidden>
   <div class="card">
     <h2>Wochenprogramm <span class="nr">15 · Bauablauf</span></h2>
-    <p class="hint" style="margin:0 0 12px">Zwei Krafteinheiten am Multifunktionsgerät (Seilzug/Butterfly), zwei bis drei Ausdauereinheiten über Rudergerät, Cross-Laufgerät, Nordic Walking, Boxsack oder Sprungseil. Alles komplett zuhause bzw. vor der Tür.</p>
+    <p class="hint" style="margin:0 0 12px">Zwei Krafteinheiten plus zwei bis drei Ausdauereinheiten – Rudergerät, Cross-Laufgerät, Nordic Walking, Boxsack, Sprungseil. Alles zuhause bzw. vor der Tür. Die Tage stellst du unten frei ein.</p>
     <div id="plan-sport"></div>
   </div>
 
@@ -946,16 +946,33 @@ const cardioCard=c=>`<p class="hint" style="margin:0 0 10px">${c.intro}</p>`+
   '<table><tr><th>Block</th><th>Inhalt</th></tr>'+
   c.rows.map(r=>`<tr><td style="width:34%"><b>${r[0]}</b></td><td class="hint">${r[1]}</td></tr>`).join('')+'</table>'+
   (c.warn?`<div class="warn">${c.warn}</div>`:'');
+const SPORT_OPTS=[
+ ['ruhe','Ruhe'],['ka','Kraft A'],['kb','Kraft B'],['rudern','Rudergerät'],
+ ['nordic','Nordic Walking'],['box','Boxsack + Sprungseil'],['lang','Lange Einheit'],
+ ['rudern_box','Rudergerät + Boxsack'],['lang_nordic','Lange Einheit + Walk']
+];
+const SPORT_DEFAULT=['ka','rudern_box','kb','ruhe','ruhe','lang_nordic','ruhe'];
+const SPORT_TAGE=['Mo','Di','Mi','Do','Fr','Sa','So'];
+function getSportplan(){
+  return (S.sportplan&&S.sportplan.length===7)?S.sportplan:SPORT_DEFAULT.slice();
+}
+function renderSportplan(){
+  const plan=getSportplan();
+  const opts=v=>SPORT_OPTS.map(o=>`<option value="${o[0]}"${o[0]===v?' selected':''}>${o[1]}</option>`).join('');
+  const hasA=plan.includes('ka'), hasB=plan.includes('kb');
+  let html='<p class="hint" style="margin:0 0 10px">Stell für jeden Tag deine Einheit ein oder wähle <b>Ruhe</b> – so legst du deine Ruhetage selbst fest. Wird gespeichert; jedes Gerät hat seinen eigenen Plan.</p>'+
+    '<table><tr><th>Tag</th><th style="width:60%">Einheit</th></tr>'+
+    plan.map((v,i)=>`<tr><td class="mono">${SPORT_TAGE[i]}</td><td><select class="sportsel" data-d="${i}" style="width:100%">${opts(v)}</select></td></tr>`).join('')+
+    '</table>';
+  if(!(hasA&&hasB))
+    html+='<div class="warn">Zwei Krafteinheiten pro Woche sind Pflicht – aktuell fehlt '+(!hasA&&!hasB?'<b>Kraft A und Kraft B</b>':(!hasA?'<b>Kraft A</b>':'<b>Kraft B</b>'))+'. Ohne Kraft verlierst du Muskeln statt Fett.</div>';
+  $('plan-sport').innerHTML=html;
+  $('plan-sport').querySelectorAll('.sportsel').forEach(s=>s.onchange=async()=>{
+    const p=getSportplan().slice(); p[+s.dataset.d]=s.value; S.sportplan=p; await DB.save(S); renderSportplan();
+  });
+}
 function renderSport(){
-  $('plan-sport').innerHTML=`<table>
-    <tr><th>Tag</th><th>Einheit</th></tr>
-    <tr><td class="mono">Mo</td><td>Kraft A <span class="tag">Multigerät</span></td></tr>
-    <tr><td class="mono">Di</td><td>Rudergerät 25 min · Boxsack + Sprungseil</td></tr>
-    <tr><td class="mono">Mi</td><td>Kraft B <span class="tag">Multigerät</span></td></tr>
-    <tr><td class="mono">Do</td><td>frei <span class="tag">Ruhetag</span></td></tr>
-    <tr><td class="mono">Fr</td><td>frei <span class="tag">Ruhetag</span></td></tr>
-    <tr><td class="mono">Sa</td><td>lange Einheit: Nordic Walking / Crosstrainer · nachm. lockerer Walk</td></tr>
-    <tr><td class="mono">So</td><td>Ruhe</td></tr></table>`;
+  renderSportplan();
   const üb=(arr)=>'<table><tr><th>Übung</th><th style="text-align:right">Umfang</th></tr>'+
     arr.map(u=>`<tr><td>${u[0]}</td><td class="num">${u[1]}</td></tr>`).join('')+'</table>'+
     '<p class="hint" style="margin:8px 0 0">2 min Pause zwischen den Sätzen. Steigere alle 2 Wochen Gewicht oder Wiederholungen – nur dann bleibt der Reiz.</p>';
