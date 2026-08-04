@@ -373,15 +373,19 @@ svg text{font-family:"IBM Plex Mono",monospace}
     <h2>Tagebuch <span class="nr">14 · Verbrauchsnachweis</span></h2>
     <p class="hint" style="margin:0 0 10px">Optional. Wenn du dem Wochenmenü folgst, musst du hier nichts eintragen – es ist nur da, falls du mal etwas anderes isst und mitzählen willst.</p>
     <div class="row" style="margin-bottom:10px">
-      <div style="flex:2"><label for="e-food">Lebensmittel</label>
+      <div><label for="e-date">Tag</label><input id="e-date" type="date"></div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <div style="flex:2"><label for="e-food">Aus der Liste</label>
         <input id="e-food" list="foods" placeholder="z. B. Magerquark" autocomplete="off">
         <datalist id="foods"></datalist></div>
       <div><label for="e-amt">Menge (g/ml)</label><input id="e-amt" type="number" inputmode="numeric" value="100"></div>
       <div class="fix"><button class="act" id="e-add">+</button></div>
     </div>
     <div class="row" style="margin-bottom:10px">
-      <div><label for="e-date">Tag</label><input id="e-date" type="date"></div>
-      <div><label for="e-kcal">oder frei: kcal</label><input id="e-kcal" type="number" inputmode="numeric" placeholder="—"></div>
+      <div style="flex:2"><label for="e-name">Freie Buchung</label>
+        <input id="e-name" placeholder="z. B. Leberwurstbrot" autocomplete="off"></div>
+      <div><label for="e-kcal">kcal</label><input id="e-kcal" type="number" inputmode="numeric" placeholder="—"></div>
       <div class="fix"><button class="act ghost" id="e-addfree">Buchen</button></div>
     </div>
     <div id="elist"></div>
@@ -1076,12 +1080,16 @@ function addFood(){
 }
 $('e-add').onclick=addFood;
 $('e-food').addEventListener('keydown',e=>{if(e.key==='Enter')addFood()});
-$('e-addfree').onclick=()=>{
-  const kc=+$('e-kcal').value; if(!kc)return;
+function addFree(){
+  const kc=+$('e-kcal').value; if(!kc){$('e-kcal').focus();return}
+  const name=$('e-name').value.trim()||'Freie Buchung';
   const d=$('e-date').value||heute; S.meals[d]=S.meals[d]||[];
-  S.meals[d].push({n:'freie Buchung',m:0,kcal:kc,p:0,f:0,kh:0});
-  $('e-kcal').value=''; DB.save(S); renderEssen();
-};
+  S.meals[d].push({n:name,m:0,kcal:kc,p:0,f:0,kh:0});
+  $('e-name').value=''; $('e-kcal').value=''; DB.save(S); renderEssen();
+}
+$('e-addfree').onclick=addFree;
+$('e-name').addEventListener('keydown',e=>{if(e.key==='Enter')addFree()});
+$('e-kcal').addEventListener('keydown',e=>{if(e.key==='Enter')addFree()});
 $('e-date').onchange=renderEssen;
 
 $('s-add').onclick=async()=>{
