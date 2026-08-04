@@ -494,11 +494,12 @@ svg text{font-family:"IBM Plex Mono",monospace}
   </div>
 </section>
 
-<p class="foot">Alle Daten bleiben in dieser App. Kein Konto, keine Cloud, keine Werbung für Pulver.</p>
+<p class="foot">Alle Daten bleiben in dieser App. Kein Konto, keine Cloud, keine Werbung für Pulver.<br><span class="mono" id="appver" style="opacity:.65"></span></p>
 </main>
 
 <script>
 /* ---------------- Speicher ---------------- */
+const APP_VERSION='1.10.1';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -1170,6 +1171,7 @@ function renderAll(){renderPlan();renderGewicht();renderEssen();renderKueche();r
 
 (async()=>{
   $('foods').innerHTML=FOODS.map(f=>`<option value="${f[0]}">`).join('');
+  $('appver').textContent='Version '+APP_VERSION;
   ['f-start','w-date','e-date','s-date'].forEach(i=>$(i).value=heute);
   const s=await DB.load();
   if(s){S=Object.assign(S,s);
