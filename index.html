@@ -190,14 +190,25 @@ details.rz[open]>summary{border-bottom:1px solid var(--rule)}
 .shopitem input:checked ~ .nm{text-decoration:line-through;color:var(--ink-2)}
 .shopitem input:checked ~ .qt{text-decoration:line-through}
 
-/* ---------- Druckansicht: nur die Einkaufsliste ---------- */
+/* ---------- Druck: eine einzelne Karte ---------- */
+.printfoot{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.printdate{display:none}
+.printdate .pdhead{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.pdtable{width:100%;border-collapse:collapse}
+.pdtable th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:#555;text-align:left;border:1px solid #999;padding:4px 6px}
+.pdtable td{border:1px solid #999;height:28px;padding:2px 6px}
+
 @media print{
-  header,nav,.foot{display:none!important}
-  #plan,#gewicht,#sport,#woche{display:none!important}
-  #essen .card{display:none!important}
-  #essen #shopcard{display:block!important;border:0;margin:0;padding:0}
-  main{padding:0;max-width:none}
-  .noprint{display:none!important}
+  body.printing header, body.printing nav, body.printing .foot{display:none!important}
+  body.printing main{padding:0;max-width:none}
+  body.printing .card{display:none!important}
+  body.printing .card.printtarget{display:block!important;border:0;margin:0;padding:0;box-shadow:none}
+  body.printing .noprint{display:none!important}
+  body.printing .nr{display:none!important}
+  body.printing .printtarget .printdate{display:block!important}
+  body.printing .printfoot{border:0;margin-top:20px;padding:0}
   .shopitem{break-inside:avoid;border-bottom:1px solid #ccc}
   .shopitem input{-webkit-appearance:none;appearance:none;width:14px;height:14px;
     border:1.5px solid #333;border-radius:2px}
@@ -975,6 +986,26 @@ function renderSportplan(){
     const p=getSportplan().slice(); p[+s.dataset.d]=s.value; S.sportplan=p; await DB.save(S); renderSportplan();
   });
 }
+function printCard(el){
+  if(!el) return;
+  el.classList.add('printtarget'); document.body.classList.add('printing');
+  const cleanup=()=>{el.classList.remove('printtarget'); document.body.classList.remove('printing');
+    window.removeEventListener('afterprint',cleanup);};
+  window.addEventListener('afterprint',cleanup);
+  window.print();
+  setTimeout(cleanup,2000);
+}
+function addPrintUI(cid){
+  const div=$(cid); if(!div) return;
+  const card=div.closest('.card'); if(!card||card.querySelector('.printfoot')) return;
+  const foot=document.createElement('div'); foot.className='printfoot';
+  foot.innerHTML='<div class="printdate"><div class="pdhead">Trainingsdatum</div>'+
+    '<table class="pdtable"><tr><th style="width:38%">Datum</th><th>Notiz · Gewicht · Wdh.</th></tr>'+
+    Array.from({length:10}).map(()=>'<tr><td></td><td></td></tr>').join('')+'</table></div>'+
+    '<div class="noprint" style="margin-top:10px"><button class="act ghost printbtn">Karte drucken</button></div>';
+  card.appendChild(foot);
+  foot.querySelector('.printbtn').onclick=()=>printCard(card);
+}
 function renderSport(){
   renderSportplan();
   const üb=(arr)=>'<table><tr><th>Übung</th><th style="text-align:right">Umfang</th></tr>'+
@@ -995,6 +1026,7 @@ function renderSport(){
   $('ruder').innerHTML=cardioCard(RUDER);
   $('cross').innerHTML=cardioCard(CROSS);
   $('nordic').innerHTML=cardioCard(NORDIC);
+  ['ka','kb','aus','box','seil','ruder','cross','nordic'].forEach(addPrintUI);
   renderSlist();
 }
 function renderSlist(){
@@ -1097,7 +1129,7 @@ $('s-add').onclick=async()=>{
   await DB.save(S); renderSlist();
 };
 
-$('printshop').onclick=()=>window.print();
+$('printshop').onclick=()=>printCard($('shopcard'));
 
 $('exp').onclick=()=>{
   const ta=$('expout'); ta.style.height='140px'; ta.style.opacity='1';
