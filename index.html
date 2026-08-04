@@ -209,6 +209,7 @@ details.rz[open]>summary{border-bottom:1px solid var(--rule)}
   body.printing .nr{display:none!important}
   body.printing .printtarget .printdate{display:block!important}
   body.printing .printfoot{border:0;margin-top:20px;padding:0}
+  body.printing .pbreak{break-after:page;page-break-after:always}
   .shopitem{break-inside:avoid;border-bottom:1px solid #ccc}
   .shopitem input{-webkit-appearance:none;appearance:none;width:14px;height:14px;
     border:1.5px solid #333;border-radius:2px}
@@ -410,6 +411,10 @@ svg text{font-family:"IBM Plex Mono",monospace}
     <h2>Wochenprogramm <span class="nr">15 · Bauablauf</span></h2>
     <p class="hint" style="margin:0 0 12px">Zwei Krafteinheiten plus zwei bis drei Ausdauereinheiten – Rudergerät, Cross-Laufgerät, Nordic Walking, Boxsack, Sprungseil. Alles zuhause bzw. vor der Tür. Die Tage stellst du unten frei ein.</p>
     <div id="plan-sport"></div>
+    <div class="noprint" style="margin-top:12px">
+      <button class="act ghost" id="printall">Alle Übungskarten drucken</button>
+      <p class="hint" style="margin:6px 0 0">Druckt Kraft A/B, Ausdauer, Boxsack, Sprungseil, Rudergerät, Cross und Nordic Walking – jede auf einer eigenen Seite, mit Datumsliste zum Aufhängen.</p>
+    </div>
   </div>
 
   <div class="card">
@@ -986,11 +991,27 @@ function renderSportplan(){
     const p=getSportplan().slice(); p[+s.dataset.d]=s.value; S.sportplan=p; await DB.save(S); renderSportplan();
   });
 }
+function fillTodayDate(el){
+  const cell=el.querySelector('.pdtable tr:nth-child(2) td:first-child');
+  if(cell && !cell.textContent.trim()) cell.textContent=dDE(heute)+heute.slice(0,4);
+}
 function printCard(el){
   if(!el) return;
+  fillTodayDate(el);
   el.classList.add('printtarget'); document.body.classList.add('printing');
   const cleanup=()=>{el.classList.remove('printtarget'); document.body.classList.remove('printing');
     window.removeEventListener('afterprint',cleanup);};
+  window.addEventListener('afterprint',cleanup);
+  window.print();
+  setTimeout(cleanup,2000);
+}
+function printCards(ids){
+  const cards=ids.map(id=>{const d=$(id);return d?d.closest('.card'):null;}).filter(Boolean);
+  if(!cards.length) return;
+  cards.forEach((c,i)=>{fillTodayDate(c); c.classList.add('printtarget'); if(i<cards.length-1)c.classList.add('pbreak');});
+  document.body.classList.add('printing');
+  const cleanup=()=>{cards.forEach(c=>c.classList.remove('printtarget','pbreak'));
+    document.body.classList.remove('printing'); window.removeEventListener('afterprint',cleanup);};
   window.addEventListener('afterprint',cleanup);
   window.print();
   setTimeout(cleanup,2000);
@@ -1130,6 +1151,7 @@ $('s-add').onclick=async()=>{
 };
 
 $('printshop').onclick=()=>printCard($('shopcard'));
+$('printall').onclick=()=>printCards(['ka','kb','aus','box','seil','ruder','cross','nordic']);
 
 $('exp').onclick=()=>{
   const ta=$('expout'); ta.style.height='140px'; ta.style.opacity='1';
