@@ -216,6 +216,23 @@ details.rz[open]>summary{border-bottom:1px solid var(--rule)}
   .tag.ok{color:#000;border-color:#000}
 }
 svg text{font-family:"IBM Plex Mono",monospace}
+
+/* ---------- Rechenfluss (Bemessung) ---------- */
+.flowlbl{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.flow{display:flex;flex-direction:column}
+.fstep{border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2);
+  padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fstep .fl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-2)}
+.fstep .fv{font-family:"Oswald",sans-serif;font-size:22px;line-height:1;white-space:nowrap}
+.fstep .fv small{font-size:12px;color:var(--ink-2)}
+.fstep.sig{border-color:var(--signal);background:#FDF3EC}
+.fstep.sig .fv{color:var(--signal)}
+.fop{display:flex;align-items:center;gap:8px;padding:5px 12px;font-family:"IBM Plex Mono",monospace;
+  font-size:11px;color:var(--ink-2)}
+.fop .fa{color:var(--signal);font-size:15px;line-height:1}
+.fop b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -270,6 +287,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
     <h2>Bemessung <span class="nr">02 · Statik</span></h2>
     <div class="kpis" id="kpis"></div>
     <div id="planText" style="margin-top:12px"></div>
+    <div id="calcflow" style="margin-top:16px"></div>
   </div>
 
   <div class="card">
@@ -499,7 +517,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 
 <script>
 /* ---------------- Speicher ---------------- */
-const APP_VERSION='1.10.1';
+const APP_VERSION='1.11.0';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -590,7 +608,7 @@ function schnitt7(){
 /* ---------------- Rendern: Planung ---------------- */
 function renderPlan(){
   const c=calc();
-  if(!c){$('kpis').innerHTML='<div class="kpi"><div class="lb">Status</div><div class="vl">—</div></div>';return}
+  if(!c){$('kpis').innerHTML='<div class="kpi"><div class="lb">Status</div><div class="vl">—</div></div>';$('calcflow').innerHTML='';return}
   $('kpis').innerHTML=[
     k('Grundumsatz',nf(c.grund)+' <small>kcal</small>'),
     k('Gesamtumsatz',nf(c.tdee)+' <small>kcal</small>'),
@@ -604,6 +622,19 @@ function renderPlan(){
      <b>${nf(c.diff*7700)} kcal</b> einsparen. Bei ${nf(c.defReal)} kcal Defizit pro Tag brauchst du dafür
      etwa <b>${c.wochen} Wochen</b> – fertig am <b>${dDE(c.ende)}${c.ende.slice(0,4)}</b>.</p>`
     + (c.gekappt?`<div class="warn">Das gewünschte Tempo würde dich unter ${c.floor} kcal drücken. Dort wird es unnötig zäh und du verlierst Muskulatur, also ist das Ziel auf ${c.floor} kcal begrenzt. Mehr Bewegung ist der bessere Hebel als noch weniger Essen.</div>`:'');
+
+  const pal=S.profile.pal;
+  const fstep=(l,v,sig)=>`<div class="fstep${sig?' sig':''}"><span class="fl">${l}</span><span class="fv">${v}</span></div>`;
+  const fop=t=>`<div class="fop"><span class="fa">↓</span> ${t}</div>`;
+  $('calcflow').innerHTML=
+    '<div class="flowlbl">So entsteht dein Tagesziel</div><div class="flow">'+
+    fstep('Grundumsatz · in Ruhe',nf(c.grund)+' <small>kcal</small>')+
+    fop('<b>× '+nf(pal,2)+'</b> Alltagsbewegung')+
+    fstep('Gesamtumsatz · pro Tag',nf(c.tdee)+' <small>kcal</small>')+
+    fop('<b>− '+nf(c.defReal)+' kcal</b> Defizit (Tempo)')+
+    fstep('Tagesziel · so viel isst du',nf(c.ziel)+' <small>kcal</small>',true)+
+    '</div>'+
+    `<p class="hint" style="margin:8px 0 0">Ergibt ≈ <b>${nf(c.kgWoche,2)} kg/Woche</b>. 1 kg Körperfett ≈ 7.700 kcal – darum rund ${c.wochen} Wochen bis zum Ziel.</p>`;
 
   const s7=schnitt7(), p=S.profile;
   const ist=s7??p.w;
