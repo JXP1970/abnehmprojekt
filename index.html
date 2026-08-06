@@ -415,7 +415,10 @@ svg text{font-family:"IBM Plex Mono",monospace}
     <div class="row" style="margin-bottom:10px">
       <div style="flex:2"><label for="e-name">Freie Buchung</label>
         <input id="e-name" placeholder="z. B. Leberwurstbrot" autocomplete="off"></div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
       <div><label for="e-kcal">kcal</label><input id="e-kcal" type="number" inputmode="numeric" placeholder="—"></div>
+      <div><label for="e-ew">Eiweiß (g)</label><input id="e-ew" type="number" inputmode="numeric" placeholder="opt."></div>
       <div class="fix"><button class="act ghost" id="e-addfree">Buchen</button></div>
     </div>
     <div id="elist"></div>
@@ -517,7 +520,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 
 <script>
 /* ---------------- Speicher ---------------- */
-const APP_VERSION='1.11.0';
+const APP_VERSION='1.11.1';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -1168,13 +1171,15 @@ $('e-food').addEventListener('keydown',e=>{if(e.key==='Enter')addFood()});
 function addFree(){
   const kc=+$('e-kcal').value; if(!kc){$('e-kcal').focus();return}
   const name=$('e-name').value.trim()||'Freie Buchung';
+  const ew=+$('e-ew').value||0;
   const d=$('e-date').value||heute; S.meals[d]=S.meals[d]||[];
-  S.meals[d].push({n:name,m:0,kcal:kc,p:0,f:0,kh:0});
-  $('e-name').value=''; $('e-kcal').value=''; DB.save(S); renderEssen();
+  S.meals[d].push({n:name,m:0,kcal:kc,p:ew,f:0,kh:0});
+  $('e-name').value=''; $('e-kcal').value=''; $('e-ew').value=''; DB.save(S); renderEssen();
 }
 $('e-addfree').onclick=addFree;
 $('e-name').addEventListener('keydown',e=>{if(e.key==='Enter')addFree()});
 $('e-kcal').addEventListener('keydown',e=>{if(e.key==='Enter')addFree()});
+$('e-ew').addEventListener('keydown',e=>{if(e.key==='Enter')addFree()});
 $('e-date').onchange=renderEssen;
 
 $('s-add').onclick=async()=>{
