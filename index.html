@@ -530,7 +530,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 
 <script>
 /* ---------------- Speicher ---------------- */
-const APP_VERSION='1.12.1';
+const APP_VERSION='1.12.2';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -770,21 +770,21 @@ function renderEssen(){
 
 /* Abend-Coach: Vorschläge je nach Rest-Budget und Eiweiß */
 const ABEND=[
- ['200 g Magerquark',134,24],
- ['100 g Harzer Käse',125,30],
- ['1 Proteinshake (30 g Pulver in Wasser)',114,24],
- ['150 g Skyr mit Zimt',95,17],
- ['150 g Hüttenkäse mit Schnittlauch',147,18],
- ['2 gekochte Eier',156,13],
- ['50 g Putenbrust-Aufschnitt',53,10],
- ['150 g Beeren',68,2],
- ['1 Apfel',78,0],
- // herzhaft
- ['Thunfisch aus der Dose (150 g, Wasser)',160,36],
- ['Harzer-Brot (1 Scheibe + 100 g Harzer)',220,33],
- ['Rührei aus 2 Eiern',180,13],
- ['Gemüsesticks mit Quark-Dip (100 g Quark)',110,13],
- ['Klare Gemüsesuppe (großer Teller)',60,3]
+ // [Name, kcal, Eiweiß, 's'=süß / 'h'=herzhaft]
+ ['200 g Magerquark mit Beeren',134,24,'s'],
+ ['150 g Skyr mit Zimt',95,17,'s'],
+ ['1 Proteinshake (30 g Pulver in Wasser)',114,24,'s'],
+ ['150 g Beeren',68,2,'s'],
+ ['1 Apfel',78,0,'s'],
+ ['100 g Harzer Käse',125,30,'h'],
+ ['150 g Hüttenkäse mit Schnittlauch',147,18,'h'],
+ ['2 gekochte Eier',156,13,'h'],
+ ['50 g Putenbrust-Aufschnitt',53,10,'h'],
+ ['Thunfisch aus der Dose (150 g, Wasser)',160,36,'h'],
+ ['Harzer-Brot (1 Scheibe + 100 g Harzer)',220,33,'h'],
+ ['Rührei aus 2 Eiern',180,13,'h'],
+ ['Gemüsesticks mit Quark-Dip (100 g Quark)',110,13,'h'],
+ ['Klare Gemüsesuppe (großer Teller)',60,3,'h']
 ];
 const ABEND_LOW='ein großes Glas Wasser oder Tee, Gurken- und Paprikasticks, ein paar Cherrytomaten oder eine Tasse klare Brühe';
 function renderTipp(c,sum){
@@ -796,15 +796,20 @@ function renderTipp(c,sum){
     html+=`<p style="margin:0">Dein Kalorienbudget ist für heute so gut wie erreicht${restK<0?' (sogar '+(-restK)+' kcal drüber)':''}. Ein Tag über dem Ziel wirft nichts um – wenn der Hunger groß ist, nimm etwas (fast) Kalorienfreies: ${ABEND_LOW}. Morgen normal weiter, nicht kompensieren.</p>`;
   } else {
     const proteinShort=restP>=12;
-    let fit=ABEND.filter(s=>s[1]<=restK+15);
-    fit.sort((a,b)=>proteinShort?b[2]-a[2]:a[1]-b[1]);
-    fit=fit.slice(0,4);
-    html+=`<p style="margin:0 0 4px">Du hast heute noch <b>${restK} kcal</b>`+(proteinShort?` frei und brauchst noch rund <b>${restP} g Eiweiß</b>. Nimm am besten etwas Eiweißreiches – das sättigt am längsten:`:` frei, dein Eiweiß hast du zusammen – also darf es leicht sein:`)+'</p>';
+    const mode=S.tippmode||'alle';
+    html+=`<p style="margin:0 0 6px">Du hast heute noch <b>${restK} kcal</b>`+(proteinShort?` frei und brauchst noch rund <b>${restP} g Eiweiß</b>. Nimm am besten etwas Eiweißreiches – das sättigt am längsten:`:` frei, dein Eiweiß hast du zusammen – also darf es leicht sein:`)+'</p>';
+    html+=`<div class="segrow" style="margin:0 0 8px">Appetit <span class="seg">
+      <button data-tm="alle" aria-pressed="${mode==='alle'}">Alle</button>
+      <button data-tm="suess" aria-pressed="${mode==='suess'}">Süß</button>
+      <button data-tm="herzhaft" aria-pressed="${mode==='herzhaft'}">Herzhaft</button></span></div>`;
+    let pool=ABEND.filter(s=>mode==='alle'||(mode==='suess'?s[3]==='s':s[3]==='h'));
+    let fit=pool.filter(s=>s[1]<=restK+15).sort((a,b)=>proteinShort?b[2]-a[2]:a[1]-b[1]).slice(0,4);
     html+= fit.length
       ? '<ul>'+fit.map(s=>`<li>${s[0]} <span class="hint">≈ ${s[1]} kcal${s[2]?' · '+s[2]+' g EW':''}</span></li>`).join('')+'</ul>'
-      : `<p style="margin:0">Viel ist nicht mehr übrig – am besten ${ABEND_LOW}.</p>`;
+      : `<p style="margin:0">In dieser Kategorie passt gerade nichts ins Budget – wechsle die Auswahl oder nimm ${ABEND_LOW}.</p>`;
   }
   box.innerHTML='<div class="tipp">'+html+'</div>';
+  box.querySelectorAll('[data-tm]').forEach(b=>b.onclick=async()=>{S.tippmode=b.dataset.tm; await DB.save(S); renderEssen();});
 }
 
 const AMPEL=[
