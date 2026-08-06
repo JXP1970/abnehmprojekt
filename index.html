@@ -233,6 +233,15 @@ svg text{font-family:"IBM Plex Mono",monospace}
   font-size:11px;color:var(--ink-2)}
 .fop .fa{color:var(--signal);font-size:15px;line-height:1}
 .fop b{color:var(--ink)}
+
+/* ---------- Abend-Coach Tipp ---------- */
+.tipp{border-left:3px solid var(--pruef);background:#F0F6F3;padding:10px 12px;font-size:13px;
+  border-radius:0 var(--r) var(--r) 0;margin-top:12px}
+.tipp b{color:var(--ink)}
+.tipp .eth{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;
+  font-size:14px;color:var(--pruef);margin-bottom:4px}
+.tipp ul{margin:6px 0 0;padding-left:18px}
+.tipp li{margin-bottom:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -423,6 +432,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
     </div>
     <div id="elist"></div>
     <div class="kpis" style="margin-top:12px" id="ekpis"></div>
+    <div id="esstipp"></div>
   </div>
 </section>
 
@@ -520,7 +530,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 
 <script>
 /* ---------------- Speicher ---------------- */
-const APP_VERSION='1.11.1';
+const APP_VERSION='1.12.0';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -755,6 +765,40 @@ function renderEssen(){
     k('Eiweiß',nf(sum.p)+' <small>g'+(c?' / '+c.eiw:'')+'</small>'),
     k('Fett / KH',nf(sum.f)+' <small>/ '+nf(sum.kh)+' g</small>')
   ].join('');
+  renderTipp(c,sum);
+}
+
+/* Abend-Coach: Vorschläge je nach Rest-Budget und Eiweiß */
+const ABEND=[
+ ['200 g Magerquark',134,24],
+ ['100 g Harzer Käse',125,30],
+ ['1 Proteinshake (30 g Pulver in Wasser)',114,24],
+ ['150 g Skyr mit Zimt',95,17],
+ ['150 g Hüttenkäse mit Schnittlauch',147,18],
+ ['2 gekochte Eier',156,13],
+ ['50 g Putenbrust-Aufschnitt',53,10],
+ ['150 g Beeren',68,2],
+ ['1 Apfel',78,0]
+];
+const ABEND_LOW='ein großes Glas Wasser oder Tee, Gurken- und Paprikasticks, ein paar Cherrytomaten oder eine Tasse klare Brühe';
+function renderTipp(c,sum){
+  const box=$('esstipp'); if(!box) return;
+  if(!c){box.innerHTML=''; return;}
+  const restK=Math.round(c.ziel-sum.kcal), restP=Math.round(c.eiw-sum.p);
+  let html='<div class="eth">Noch Hunger heute Abend?</div>';
+  if(restK<=40){
+    html+=`<p style="margin:0">Dein Kalorienbudget ist für heute so gut wie erreicht${restK<0?' (sogar '+(-restK)+' kcal drüber)':''}. Ein Tag über dem Ziel wirft nichts um – wenn der Hunger groß ist, nimm etwas (fast) Kalorienfreies: ${ABEND_LOW}. Morgen normal weiter, nicht kompensieren.</p>`;
+  } else {
+    const proteinShort=restP>=12;
+    let fit=ABEND.filter(s=>s[1]<=restK+15);
+    fit.sort((a,b)=>proteinShort?b[2]-a[2]:a[1]-b[1]);
+    fit=fit.slice(0,4);
+    html+=`<p style="margin:0 0 4px">Du hast heute noch <b>${restK} kcal</b>`+(proteinShort?` frei und brauchst noch rund <b>${restP} g Eiweiß</b>. Nimm am besten etwas Eiweißreiches – das sättigt am längsten:`:` frei, dein Eiweiß hast du zusammen – also darf es leicht sein:`)+'</p>';
+    html+= fit.length
+      ? '<ul>'+fit.map(s=>`<li>${s[0]} <span class="hint">≈ ${s[1]} kcal${s[2]?' · '+s[2]+' g EW':''}</span></li>`).join('')+'</ul>'
+      : `<p style="margin:0">Viel ist nicht mehr übrig – am besten ${ABEND_LOW}.</p>`;
+  }
+  box.innerHTML='<div class="tipp">'+html+'</div>';
 }
 
 const AMPEL=[
