@@ -530,7 +530,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 
 <script>
 /* ---------------- Speicher ---------------- */
-const APP_VERSION='1.13.1';
+const APP_VERSION='1.14.0';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -1042,8 +1042,7 @@ function renderKueche(){
 
   const ctrl=`<div class="segrow">
     <span>Personen <span class="seg">
-      <button data-per="1" aria-pressed="${per===1}">1</button>
-      <button data-per="2" aria-pressed="${per===2}">2</button></span></span>
+      ${[1,2,3,4,5].map(n=>`<button data-per="${n}" aria-pressed="${per===n}">${n}</button>`).join('')}</span></span>
     <span>Menü <span class="seg">
       <button data-wk="A" aria-pressed="${wk==='A'}">Woche A</button>
       <button data-wk="B" aria-pressed="${wk==='B'}">Woche B</button>
