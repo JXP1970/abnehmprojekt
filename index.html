@@ -530,7 +530,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 
 <script>
 /* ---------------- Speicher ---------------- */
-const APP_VERSION='1.13.0';
+const APP_VERSION='1.13.1';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -914,7 +914,38 @@ const RECIPES=[
   schritte:['Putenhack mit Taco-Gewürz krümelig anbraten.','Mit den Bohnen mischen.','Auf Salat anrichten, Salsa und wenig Käse darüber.']},
  {id:'usa_saladbar',wk:'USA',cat:'Abend',name:'Grilled Chicken Salad (auswärts)',kcal:450,ew:40,zeit:'auswärts',
   zutaten:[[null,'','großer Salat'],[180,'g','Grilled Chicken'],[null,'','Dressing separat (Öl & Essig)'],[null,'','ohne Croutons & Creamy Dressing']],
-  schritte:['Salat mit gegrilltem (nicht frittiertem) Hähnchen.','Dressing daneben bestellen und selbst dosieren – lieber Öl/Essig.','Käse, Croutons, Speck sparsam.']}
+  schritte:['Salat mit gegrilltem (nicht frittiertem) Hähnchen.','Dressing daneben bestellen und selbst dosieren – lieber Öl/Essig.','Käse, Croutons, Speck sparsam.']},
+ // ---- Woche USA 2 ----
+ {id:'usa2_oatmeal',wk:'USA2',cat:'Frühstück',name:'Protein Oatmeal',kcal:380,ew:30,zeit:'8 Min',
+  zutaten:[[40,'g','Oats (Haferflocken)'],[1,'','Scoop Protein Powder (~30 g)'],[0.5,'','Banane'],[1,'TL','Zimt'],[200,'ml','Wasser oder Milch']],
+  schritte:['Oats mit Wasser/Milch aufkochen, 3–4 Min quellen lassen.','Vom Herd nehmen, Protein Powder unterrühren (sonst klumpt es).','Banane und Zimt darauf.']},
+ {id:'usa2_burrito',wk:'USA2',cat:'Frühstück',name:'Breakfast Burrito Bowl',kcal:400,ew:28,zeit:'12 Min',
+  zutaten:[[3,'','Eier (eggs)'],[100,'g','Black Beans'],[null,'','Salsa'],[30,'g','geriebener Käse (optional)'],[null,'','optional 1 kleine Tortilla']],
+  schritte:['Eier als Rührei stocken lassen.','Warme Black Beans und Salsa dazugeben.','Mit wenig Käse toppen – als Bowl oder in 1 kleiner Tortilla.']},
+ {id:'usa2_yogurtpb',wk:'USA2',cat:'Frühstück',name:'Greek Yogurt, PB & Banana',kcal:350,ew:22,zeit:'3 Min',
+  zutaten:[[200,'g','fettarmer Greek Yogurt'],[1,'EL','Peanut Butter'],[0.5,'','Banane'],[1,'TL','Zimt']],
+  schritte:['Greek Yogurt in eine Schale geben.','Peanut Butter und Zimt unterrühren.','Banane in Scheiben darauf.']},
+ {id:'usa2_subway',wk:'USA2',cat:'Mittag',name:'Sub-Shop Order (auswärts)',kcal:450,ew:30,zeit:'auswärts',
+  zutaten:[[null,'','6-inch Sub mit Turkey oder Chicken auf Wheat'],[null,'','extra Veggies (Salat, Tomate, Gurke, Paprika, Jalapeños)'],[null,'','Mustard oder Vinegar statt Mayo'],[null,'','kein Käse, keine Chips']],
+  schritte:['6-inch statt Footlong, Wheat-Bread.','Mager: Turkey oder Chicken, ordentlich Gemüse drauf.','Senf oder Essig statt Mayo; Chips und Cookie weglassen.']},
+ {id:'usa2_grainbowl',wk:'USA2',cat:'Mittag',name:'Fast-Casual Grain Bowl (auswärts)',kcal:520,ew:40,zeit:'auswärts',
+  zutaten:[[null,'','Bowl mit Grilled Chicken (z. B. Panera, Cava, Chipotle)'],[null,'','½ Portion Reis/Quinoa'],[null,'','viel Gemüse und Bohnen'],[null,'','Dressing/Sauce daneben']],
+  schritte:['Bowl mit magerem Protein wählen.','Getreide-Basis halbieren, dafür mehr Gemüse.','Dressing separat und sparsam; keine extra Käse/Croutons.']},
+ {id:'usa2_pizza',wk:'USA2',cat:'Mittag',name:'Pizza smart (auswärts)',kcal:600,ew:30,zeit:'auswärts',
+  zutaten:[[2,'','Slices Thin-Crust, veggie'],[null,'','großer Beilagensalat'],[null,'','Dressing daneben, Wasser statt Soda']],
+  schritte:['Thin-Crust statt Deep-Dish, Veggie- statt Meat-Lovers.','Nur 2 Slices, dazu einen großen Salat – der macht satt.','Ranch-Dip weglassen, Wasser trinken.']},
+ {id:'usa2_chili',wk:'USA2',cat:'Mittag',name:'Turkey Chili (Meal-Prep)',kcal:500,ew:40,zeit:'30 Min',
+  zutaten:[[200,'g','93/7 Ground Turkey'],[100,'g','Kidney- oder Black Beans'],[200,'g','stückige Tomaten (canned)'],[null,'','Zwiebel, Paprika'],[null,'','Chili- oder Taco-Gewürz']],
+  schritte:['Zwiebel, Paprika und Putenhack anbraten.','Tomaten, Bohnen und Gewürze dazugeben.','20 Min köcheln – ergibt mehrere Portionen zum Vorkochen.']},
+ {id:'usa2_steak',wk:'USA2',cat:'Abend',name:'Steak & Veggies',kcal:600,ew:45,zeit:'20 Min',
+  zutaten:[[200,'g','Sirloin Steak (lean)'],[300,'g','Gemüse oder großer Salat'],[150,'g','kleine Kartoffeln'],[1,'TL','Öl'],[null,'','Salz, Pfeffer']],
+  schritte:['Steak salzen und in 1 TL Öl 3–4 Min pro Seite braten, kurz ruhen lassen.','Gemüse dämpfen oder Salat anmachen.','Mit Kartoffeln servieren.']},
+ {id:'usa2_salmon',wk:'USA2',cat:'Abend',name:'Baked Salmon + Asparagus',kcal:600,ew:40,zeit:'25 Min',
+  zutaten:[[180,'g','Salmon Fillet'],[200,'g','Asparagus (Spargel) oder Brokkoli'],[150,'g','kleine Kartoffeln'],[1,'EL','Olivenöl'],[0.5,'','Zitrone (lemon)']],
+  schritte:['Ofen auf 200 °C (400 °F) vorheizen.','Lachs, Gemüse und Kartoffeln mit Öl, Salz, Pfeffer aufs Blech.','15–18 Min backen, mit Zitrone beträufeln.']},
+ {id:'usa2_shrimp',wk:'USA2',cat:'Abend',name:'Shrimp Stir-Fry',kcal:500,ew:40,zeit:'15 Min',
+  zutaten:[[200,'g','Shrimp (geschält)'],[300,'g','Frozen Stir-Fry Veg'],[60,'g','Reis (roh), ½ Portion'],[2,'EL','Soy Sauce'],[1,'TL','Öl']],
+  schritte:['Reis kochen.','Shrimp in 1 TL Öl 2–3 Min braten, herausnehmen.','Stir-Fry-Gemüse anbraten, Shrimp und Soy Sauce dazu, mit Reis servieren.']}
 ];
 const recMap={}; RECIPES.forEach(r=>recMap[r.id]=r);
 const SNACKS=[
@@ -964,7 +995,20 @@ const WEEKS={
    ['Protein',[['Greek Yogurt 0%',1,'große Wanne'],['Cottage Cheese low-fat',1,'Wanne'],['Eggs',12,'Stück'],['Chicken breast',400,'g'],['93/7 Ground Turkey',400,'g'],['Deli/Smoked Turkey',200,'g'],['Rotisserie Chicken',1,'Stück'],['Canned Tuna (in water)',2,'Dosen'],['Beef Jerky (lean)',1,'Beutel'],['String Cheese',1,'Packung']]],
    ['Beilagen & Vorrat',[['Oats',300,'g'],['Brown Rice',1,'Packung'],['Black Beans',2,'Dosen'],['Corn Tortillas',1,'Packung'],['kleine Kartoffeln / Sweet Potato',700,'g']]],
    ['Gemüse & Obst',[['Bell Peppers',4,'Stück'],['Onions',2,''],['Salad / Lettuce',2,'Beutel'],['Tomaten',400,'g'],['Steamer Veg Bags (Broccoli)',3,'Beutel'],['Baby Carrots',1,'Beutel'],['Berries',350,'g'],['Äpfel',5,''],['Bananen',3,'']]],
-   ['Fett & Würze',[['Olive Oil',null,''],['Salsa / Pico',null,''],['Peanut Butter',null,''],['Almonds',100,'g'],['Hummus',1,'Becher'],['Protein Powder',null,''],['Taco Seasoning, Salz, Pfeffer',null,'']]]]}
+   ['Fett & Würze',[['Olive Oil',null,''],['Salsa / Pico',null,''],['Peanut Butter',null,''],['Almonds',100,'g'],['Hummus',1,'Becher'],['Protein Powder',null,''],['Taco Seasoning, Salz, Pfeffer',null,'']]]]},
+ USA2:{plan:[
+   ['Mo','usa2_oatmeal','usa2_subway','usa2_steak','Beef Jerky (lean) + Apfel'],
+   ['Di','usa2_burrito','usa2_grainbowl','usa2_salmon','Greek Yogurt + Berries'],
+   ['Mi','usa2_yogurtpb','usa2_chili','usa2_shrimp','String Cheese + Baby Carrots'],
+   ['Do','usa2_oatmeal','usa2_pizza','usa2_steak','Protein Shake'],
+   ['Fr','usa2_burrito','usa2_subway','usa2_salmon','Apfel + 1 EL Peanut Butter'],
+   ['Sa','usa2_yogurtpb','usa2_grainbowl','usa2_shrimp','Greek Yogurt + Berries'],
+   ['So','usa2_oatmeal','usa2_chili','usa2_steak','Baby Carrots + Hummus']],
+  shop:[
+   ['Protein',[['Greek Yogurt 0%',1,'große Wanne'],['Eggs',12,'Stück'],['93/7 Ground Turkey',400,'g'],['Sirloin Steak (lean)',400,'g'],['Salmon Fillet',360,'g'],['Shrimp',400,'g'],['Grilled/Deli Chicken',300,'g'],['Beef Jerky (lean)',1,'Beutel'],['String Cheese',1,'Packung'],['Protein Powder',null,'']]],
+   ['Beilagen & Vorrat',[['Oats',300,'g'],['Brown Rice / Quinoa',1,'Packung'],['Black & Kidney Beans',3,'Dosen'],['Canned Tomatoes',1,'Dose'],['kleine Kartoffeln',700,'g'],['kleine Tortillas',1,'Packung']]],
+   ['Gemüse & Obst',[['Bell Peppers',4,'Stück'],['Onions',2,''],['Asparagus / Broccoli',400,'g'],['Frozen Stir-Fry Veg',2,'Beutel'],['Salad / Lettuce',2,'Beutel'],['Tomaten',400,'g'],['Baby Carrots',1,'Beutel'],['Berries',350,'g'],['Bananen',4,''],['Äpfel',4,'']]],
+   ['Fett & Würze',[['Olive Oil',null,''],['Peanut Butter',null,''],['Salsa',null,''],['Soy Sauce',null,''],['Almonds',100,'g'],['Hummus',1,'Becher'],['Lemon',1,'Stück'],['Chili-/Taco-Gewürz, Salz, Pfeffer',null,'']]]]}
 };
 /* Bestell-Strategien fürs Auswärtsessen in Texas/USA */
 const USA_TIPPS=[
@@ -990,7 +1034,7 @@ const fmtShop=(n,u)=>{ if(n==null) return '';
   const num=Number.isInteger(v)?''+v:(''+(Math.round(v*10)/10)).replace('.',',');
   return num+(unit?' '+unit:''); };
 function renderKueche(){
-  const per=S.personen||2; let wk=(S.menuwoche&&WEEKS[S.menuwoche])?S.menuwoche:'A'; const WK=WEEKS[wk];
+  const per=S.personen||2; let wk=(S.menuwoche&&WEEKS[S.menuwoche])?S.menuwoche:'A'; const WK=WEEKS[wk]; const isUSA=(wk==='USA'||wk==='USA2');
   const catH=t=>`<div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 6px;font-weight:500">${t}</div>`;
 
   $('ampel').innerHTML='<div class="ampel">'+AMPEL.map(a=>
@@ -1003,14 +1047,15 @@ function renderKueche(){
     <span>Menü <span class="seg">
       <button data-wk="A" aria-pressed="${wk==='A'}">Woche A</button>
       <button data-wk="B" aria-pressed="${wk==='B'}">Woche B</button>
-      <button data-wk="USA" aria-pressed="${wk==='USA'}">USA 🇺🇸</button></span></span>
+      <button data-wk="USA" aria-pressed="${wk==='USA'}">USA 1</button>
+      <button data-wk="USA2" aria-pressed="${wk==='USA2'}">USA 2</button></span></span>
   </div>`;
   $('weekmenu').innerHTML=ctrl+'<table><tr><th>Tag</th><th>Frühstück</th><th>Mittag</th><th>Abend</th><th>Snack</th></tr>'+
     WK.plan.map(w=>`<tr><td class="mono"><b>${w[0]}</b></td><td>${recMap[w[1]].name}</td><td>${recMap[w[2]].name}</td><td>${recMap[w[3]].name}</td><td class="hint">${w[4]}</td></tr>`).join('')+'</table>'+
-    '<p class="hint" style="margin:8px 0 0">'+(wk==='USA'
-      ? 'Gerichte aus dem US-Supermarkt plus Restaurant-Bestellungen (auswärts). Grob 1.700–1.900 kcal pro Tag mit viel Eiweiß – ideal für die drei Wochen Texas.'
+    '<p class="hint" style="margin:8px 0 0">'+(isUSA
+      ? 'Gerichte aus dem US-Supermarkt plus Restaurant-Bestellungen (auswärts). Grob 1.700–1.900 kcal pro Tag mit viel Eiweiß – ideal für die drei Wochen Texas. USA 1 und USA 2 zum Abwechseln.'
       : 'Pro Person rund 1.700–1.900 kcal am Tag mit viel Eiweiß. Deine Frau isst dieselben Gerichte – wenn sie weniger braucht, nimmt sie einfach etwas weniger Beilage. Snacks sind Kür, nur bei echtem Hunger.')+'</p>'+
-    (wk==='USA'
+    (isUSA
       ? '<div style="margin-top:14px"><div class="flowlbl">Unterwegs in Texas – so bestellst du</div><div style="font-size:14px">'+
         USA_TIPPS.map(t=>`<p style="margin:0 0 7px"><span class="tag ok">${t[0]}</span> ${t[1]}</p>`).join('')+'</div></div>'
       : '');
