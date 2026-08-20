@@ -530,7 +530,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 
 <script>
 /* ---------------- Speicher ---------------- */
-const APP_VERSION='1.12.2';
+const APP_VERSION='1.13.0';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -883,7 +883,38 @@ const RECIPES=[
   schritte:['Thunfisch abtropfen, mit Magerquark und Gewürzen verrühren.','Auf das Brot streichen.','Mit Gurke und Tomate belegen.']},
  {id:'bchamp',wk:'B',cat:'Abend',name:'Omelett mit Champignons & Schinken',kcal:470,ew:38,zeit:'15 Min',
   zutaten:[[3,'','Eier'],[100,'g','Champignons'],[50,'g','Kochschinken'],[1,'Scheibe','Vollkornbrot'],[1,'TL','Öl'],[null,'','Salz, Pfeffer']],
-  schritte:['Champignons in Scheiben in 1 TL Öl anbraten, Schinken dazu.','Eier verquirlen, darübergeben, stocken lassen.','Zusammenklappen, mit Brot servieren.']}
+  schritte:['Champignons in Scheiben in 1 TL Öl anbraten, Schinken dazu.','Eier verquirlen, darübergeben, stocken lassen.','Zusammenklappen, mit Brot servieren.']},
+ // ---- Woche USA / Texas ----
+ {id:'usa_greek',wk:'USA',cat:'Frühstück',name:'Greek Yogurt Bowl',kcal:410,ew:25,zeit:'5 Min',
+  zutaten:[[200,'g','fettarmer Greek Yogurt (≈ 1 cup)'],[40,'g','Oats (Haferflocken)'],[100,'g','Berries (Beeren, TK ok)'],[1,'TL','Zimt']],
+  schritte:['Greek Yogurt in eine Schale geben.','Oats und Zimt unterrühren.','Berries darauf – fertig.']},
+ {id:'usa_eggs',wk:'USA',cat:'Frühstück',name:'Egg & Turkey Scramble',kcal:380,ew:32,zeit:'10 Min',
+  zutaten:[[3,'','Eier (eggs)'],[60,'g','Truthahn-Aufschnitt oder -Wurst'],[null,'','Bell Pepper & Onion (Paprika, Zwiebel)'],[1,'TL','Öl'],[null,'','Salz, Pfeffer']],
+  schritte:['Paprika, Zwiebel und Truthahn in 1 TL Öl anbraten.','Eier verquirlen, dazugeben und stocken lassen.','Würzen, fertig.']},
+ {id:'usa_cottage',wk:'USA',cat:'Frühstück',name:'Cottage Cheese & Fruit',kcal:260,ew:27,zeit:'3 Min',
+  zutaten:[[225,'g','low-fat Cottage Cheese (≈ 1 cup)'],[100,'g','Berries oder ½ Banane'],[1,'TL','Zimt']],
+  schritte:['Cottage Cheese in eine Schale geben.','Obst und Zimt darauf.','Löffeln.']},
+ {id:'usa_chipotle',wk:'USA',cat:'Mittag',name:'Chipotle-Bowl (auswärts)',kcal:650,ew:45,zeit:'to go',
+  zutaten:[[1,'','Bowl mit Chicken oder Barbacoa'],[null,'','½ Portion Brown Rice'],[null,'','Black Beans'],[null,'','Fajita-Gemüse & Salat (lettuce)'],[null,'','Tomaten-Salsa']],
+  schritte:['Bowl statt Burrito wählen (spart die große Tortilla).','Fleisch + halbe Portion Reis + Bohnen + Gemüse + Salsa.','Weglassen: Käse, Sour Cream, Queso, Guac und die Chips.']},
+ {id:'usa_bbq',wk:'USA',cat:'Mittag',name:'Texas BBQ Plate (auswärts)',kcal:600,ew:45,zeit:'auswärts',
+  zutaten:[[200,'g','mageres Brisket (lean) oder Smoked Turkey'],[null,'','BBQ-Soße daneben, nicht drüber'],[null,'','Pickles, Zwiebeln, kleiner Salat oder Beans']],
+  schritte:['Mageres Fleisch wählen, Soße separat bestellen (sonst viel Zucker).','Als Beilage Salat, Beans oder Coleslaw – klein.','Weglassen: weißes Toastbrot, Mac & Cheese, große Fritten.']},
+ {id:'usa_fajitas',wk:'USA',cat:'Mittag',name:'Fajitas (auswärts)',kcal:600,ew:45,zeit:'auswärts',
+  zutaten:[[null,'','Grilled Chicken oder Steak Fajitas'],[null,'','extra gegrilltes Gemüse'],[1,'','Corn-Tortilla'],[null,'','Salsa / Pico de Gallo']],
+  schritte:['Fajitas nehmen (Fleisch + Gemüse vom Grill).','Nur 1 Tortilla, lieber Corn statt Flour.','Weglassen: Käse, Sour Cream, den Chips-Korb – dafür Salsa.']},
+ {id:'usa_burger',wk:'USA',cat:'Mittag',name:'Burger Protein-Style (auswärts)',kcal:420,ew:28,zeit:'Fast Food',
+  zutaten:[[1,'','Burger-Patty (grilled)'],[null,'','in Salat gewickelt statt Bun ("protein style")'],[null,'','Tomate, Zwiebel, Salat'],[null,'','Wasser oder Diet-Getränk']],
+  schritte:['Bei Whataburger/In-N-Out "protein style" bestellen (ohne Bun).','Gegrillt statt frittiert, keine Pommes.','Senf/Ketchup sparsam, Mayo weglassen.']},
+ {id:'usa_rotisserie',wk:'USA',cat:'Abend',name:'Rotisserie Chicken + Veggies',kcal:500,ew:50,zeit:'10 Min',
+  zutaten:[[200,'g','Rotisserie Chicken (Haut ab)'],[300,'g','Steamer-Gemüse (microwave veg bag)'],[150,'g','kleine Kartoffeln oder ½ Sweet Potato']],
+  schritte:['Fertiges Grillhähnchen aus dem Supermarkt, Haut entfernen.','Steamer-Gemüsebeutel in der Mikrowelle garen.','Mit Kartoffel servieren, salzen/würzen.']},
+ {id:'usa_turkeybowl',wk:'USA',cat:'Abend',name:'Ground Turkey Taco Bowl',kcal:520,ew:45,zeit:'20 Min',
+  zutaten:[[200,'g','93/7 Ground Turkey (mageres Putenhack)'],[100,'g','Black Beans'],[null,'','Salat, Tomate, Salsa'],[30,'g','geriebener Käse (optional)'],[null,'','Taco Seasoning']],
+  schritte:['Putenhack mit Taco-Gewürz krümelig anbraten.','Mit den Bohnen mischen.','Auf Salat anrichten, Salsa und wenig Käse darüber.']},
+ {id:'usa_saladbar',wk:'USA',cat:'Abend',name:'Grilled Chicken Salad (auswärts)',kcal:450,ew:40,zeit:'auswärts',
+  zutaten:[[null,'','großer Salat'],[180,'g','Grilled Chicken'],[null,'','Dressing separat (Öl & Essig)'],[null,'','ohne Croutons & Creamy Dressing']],
+  schritte:['Salat mit gegrilltem (nicht frittiertem) Hähnchen.','Dressing daneben bestellen und selbst dosieren – lieber Öl/Essig.','Käse, Croutons, Speck sparsam.']}
 ];
 const recMap={}; RECIPES.forEach(r=>recMap[r.id]=r);
 const SNACKS=[
@@ -920,8 +951,32 @@ const WEEKS={
    ['Eiweiß',[['Magerquark',700,'g'],['Skyr',600,'g'],['Hüttenkäse',700,'g'],['Harzer Käse',1,'Pk.'],['Eier',21,'Stück'],['Hähnchenbrust',400,'g'],['mageres Rind (Steakstreifen)',360,'g'],['Kochschinken',300,'g'],['Lachsfilet',150,'g'],['Thunfisch im Wasser',2,'Dosen']]],
    ['Beilagen & Vorrat',[['Haferflocken',80,'g'],['Vollkornbrot',1,'Laib'],['Milch 1,5 %',400,'ml'],['Kartoffeln',700,'g'],['Süßkartoffel',500,'g'],['Reis',120,'g']]],
    ['Gemüse & Obst',[['Paprika',4,'Stück'],['Zucchini',1,''],['Brokkoli',1,'Kopf'],['Champignons',200,'g'],['Tomaten',400,'g'],['Gurken',2,''],['Zwiebeln',2,''],['Salat',1,'Kopf'],['Bananen',2,''],['Beeren',350,'g'],['Äpfel',2,'']]],
-   ['Fett & Würze',[['Raps- und Olivenöl',null,''],['Walnüsse',40,'g'],['Mandeln',100,'g'],['Kürbiskerne',50,'g'],['Honig',null,''],['Essig',null,''],['Zitrone',1,'Stück'],['Salz, Pfeffer, Paprikapulver, Zimt',null,''],['Proteinpulver (optional)',null,'']]]]}
+   ['Fett & Würze',[['Raps- und Olivenöl',null,''],['Walnüsse',40,'g'],['Mandeln',100,'g'],['Kürbiskerne',50,'g'],['Honig',null,''],['Essig',null,''],['Zitrone',1,'Stück'],['Salz, Pfeffer, Paprikapulver, Zimt',null,''],['Proteinpulver (optional)',null,'']]]]},
+ USA:{plan:[
+   ['Mo','usa_greek','usa_chipotle','usa_rotisserie','Beef Jerky (lean) + Apfel'],
+   ['Di','usa_eggs','usa_bbq','usa_turkeybowl','Greek Yogurt + Berries'],
+   ['Mi','usa_cottage','usa_fajitas','usa_saladbar','String Cheese + Baby Carrots'],
+   ['Do','usa_greek','usa_burger','usa_rotisserie','Protein Shake'],
+   ['Fr','usa_eggs','usa_chipotle','usa_turkeybowl','Apfel + 1 EL Peanut Butter'],
+   ['Sa','usa_cottage','usa_bbq','usa_saladbar','Greek Yogurt + Berries'],
+   ['So','usa_greek','usa_fajitas','usa_rotisserie','Baby Carrots + Hummus']],
+  shop:[
+   ['Protein',[['Greek Yogurt 0%',1,'große Wanne'],['Cottage Cheese low-fat',1,'Wanne'],['Eggs',12,'Stück'],['Chicken breast',400,'g'],['93/7 Ground Turkey',400,'g'],['Deli/Smoked Turkey',200,'g'],['Rotisserie Chicken',1,'Stück'],['Canned Tuna (in water)',2,'Dosen'],['Beef Jerky (lean)',1,'Beutel'],['String Cheese',1,'Packung']]],
+   ['Beilagen & Vorrat',[['Oats',300,'g'],['Brown Rice',1,'Packung'],['Black Beans',2,'Dosen'],['Corn Tortillas',1,'Packung'],['kleine Kartoffeln / Sweet Potato',700,'g']]],
+   ['Gemüse & Obst',[['Bell Peppers',4,'Stück'],['Onions',2,''],['Salad / Lettuce',2,'Beutel'],['Tomaten',400,'g'],['Steamer Veg Bags (Broccoli)',3,'Beutel'],['Baby Carrots',1,'Beutel'],['Berries',350,'g'],['Äpfel',5,''],['Bananen',3,'']]],
+   ['Fett & Würze',[['Olive Oil',null,''],['Salsa / Pico',null,''],['Peanut Butter',null,''],['Almonds',100,'g'],['Hummus',1,'Becher'],['Protein Powder',null,''],['Taco Seasoning, Salz, Pfeffer',null,'']]]]}
 };
+/* Bestell-Strategien fürs Auswärtsessen in Texas/USA */
+const USA_TIPPS=[
+ ['BBQ','Mageres Brisket oder Smoked Turkey, Soße daneben statt drüber. Dazu Pickles, Zwiebeln, kleiner Salat oder Beans. Weglassen: weißes Toastbrot, Mac & Cheese, große Fritten.'],
+ ['Tex-Mex','Fajitas (Fleisch + Gemüse vom Grill), Salsa statt Queso, 1 Corn-Tortilla statt mehrerer Mehl-Tortillas. Den Chips-Korb höflich wegstellen lassen.'],
+ ['Fast Food','Bei Whataburger/In-N-Out „protein style" (ohne Bun), gegrillt statt frittiert, keine Pommes. Getränk: Wasser oder Diet.'],
+ ['Steakhouse','Sirloin oder Filet + doppelt Gemüse oder Salat. Baked Potato klein und pur (ohne Butter/Bacon/Sour Cream).'],
+ ['Portionen','US-Portionen sind riesig – lass dir gleich die Hälfte in die To-go-Box packen, dann isst du nicht aus Reflex auf.'],
+ ['Getränke','Sweet Tea und Soda sind flüssige Kalorienbomben. Nimm Unsweet Tea, Wasser oder Diet – das ist der größte Hebel.'],
+ ['Supermarkt','Notfall bei Walmart/HEB/Kroger: Rotisserie-Hähnchen, Greek Yogurt, Beef Jerky, String Cheese, Baby Carrots, Obst.'],
+ ['Training','Hotel-Gym oder täglich zügig gehen. Die zwei Krafteinheiten gehen zur Not im Zimmer mit Körpergewicht: Liegestütze, Kniebeugen, Ausfallschritte, Plank.']
+];
 const fmtQ=n=>{ if(n==null) return ''; const v=+n;
   if(Number.isInteger(v)) return ''+v;
   const m={0.5:'½',1.5:'1½',2.5:'2½'}; return m[v]||(''+v).replace('.',',');
@@ -935,7 +990,7 @@ const fmtShop=(n,u)=>{ if(n==null) return '';
   const num=Number.isInteger(v)?''+v:(''+(Math.round(v*10)/10)).replace('.',',');
   return num+(unit?' '+unit:''); };
 function renderKueche(){
-  const per=S.personen||2, wk=(S.menuwoche==='B')?'B':'A', WK=WEEKS[wk];
+  const per=S.personen||2; let wk=(S.menuwoche&&WEEKS[S.menuwoche])?S.menuwoche:'A'; const WK=WEEKS[wk];
   const catH=t=>`<div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 6px;font-weight:500">${t}</div>`;
 
   $('ampel').innerHTML='<div class="ampel">'+AMPEL.map(a=>
@@ -947,11 +1002,18 @@ function renderKueche(){
       <button data-per="2" aria-pressed="${per===2}">2</button></span></span>
     <span>Menü <span class="seg">
       <button data-wk="A" aria-pressed="${wk==='A'}">Woche A</button>
-      <button data-wk="B" aria-pressed="${wk==='B'}">Woche B</button></span></span>
+      <button data-wk="B" aria-pressed="${wk==='B'}">Woche B</button>
+      <button data-wk="USA" aria-pressed="${wk==='USA'}">USA 🇺🇸</button></span></span>
   </div>`;
   $('weekmenu').innerHTML=ctrl+'<table><tr><th>Tag</th><th>Frühstück</th><th>Mittag</th><th>Abend</th><th>Snack</th></tr>'+
     WK.plan.map(w=>`<tr><td class="mono"><b>${w[0]}</b></td><td>${recMap[w[1]].name}</td><td>${recMap[w[2]].name}</td><td>${recMap[w[3]].name}</td><td class="hint">${w[4]}</td></tr>`).join('')+'</table>'+
-    '<p class="hint" style="margin:8px 0 0">Pro Person rund 1.700–1.900 kcal am Tag mit viel Eiweiß. Deine Frau isst dieselben Gerichte – wenn sie weniger braucht, nimmt sie einfach etwas weniger Beilage. Snacks sind Kür, nur bei echtem Hunger.</p>';
+    '<p class="hint" style="margin:8px 0 0">'+(wk==='USA'
+      ? 'Gerichte aus dem US-Supermarkt plus Restaurant-Bestellungen (auswärts). Grob 1.700–1.900 kcal pro Tag mit viel Eiweiß – ideal für die drei Wochen Texas.'
+      : 'Pro Person rund 1.700–1.900 kcal am Tag mit viel Eiweiß. Deine Frau isst dieselben Gerichte – wenn sie weniger braucht, nimmt sie einfach etwas weniger Beilage. Snacks sind Kür, nur bei echtem Hunger.')+'</p>'+
+    (wk==='USA'
+      ? '<div style="margin-top:14px"><div class="flowlbl">Unterwegs in Texas – so bestellst du</div><div style="font-size:14px">'+
+        USA_TIPPS.map(t=>`<p style="margin:0 0 7px"><span class="tag ok">${t[0]}</span> ${t[1]}</p>`).join('')+'</div></div>'
+      : '');
   $('weekmenu').querySelectorAll('[data-per]').forEach(b=>b.onclick=async()=>{S.personen=+b.dataset.per;await DB.save(S);renderKueche();});
   $('weekmenu').querySelectorAll('[data-wk]').forEach(b=>b.onclick=async()=>{S.menuwoche=b.dataset.wk;await DB.save(S);renderKueche();});
 
