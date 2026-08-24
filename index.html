@@ -530,7 +530,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 
 <script>
 /* ---------------- Speicher ---------------- */
-const APP_VERSION='1.14.0';
+const APP_VERSION='1.15.0';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -894,6 +894,18 @@ const RECIPES=[
  {id:'usa_cottage',wk:'USA',cat:'Frühstück',name:'Cottage Cheese & Fruit',kcal:260,ew:27,zeit:'3 Min',
   zutaten:[[225,'g','low-fat Cottage Cheese (≈ 1 cup)'],[100,'g','Berries oder ½ Banane'],[1,'TL','Zimt']],
   schritte:['Cottage Cheese in eine Schale geben.','Obst und Zimt darauf.','Löffeln.']},
+ {id:'usa_chickenrice',wk:'USA',cat:'Mittag',name:'Chicken & Rice Bowl (selbst)',kcal:640,ew:48,zeit:'20 Min',
+  zutaten:[[200,'g','Chicken breast'],[60,'g','Brown Rice (roh)'],[300,'g','Gemüse (Bell Pepper, Onion)'],[100,'g','Black Beans'],[null,'','Salsa'],[1,'TL','Öl']],
+  schritte:['Brown Rice nach Packung kochen.','Chicken in Streifen in 1 TL Öl anbraten.','Gemüse dazu braten, dann Rice, Beans und Salsa untermischen.']},
+ {id:'usa_beefskillet',wk:'USA',cat:'Mittag',name:'Ground Beef & Beans Skillet (selbst)',kcal:560,ew:42,zeit:'20 Min',
+  zutaten:[[200,'g','Lean Ground Beef (93/7)'],[100,'g','Kidney- oder Black Beans'],[null,'','Bell Pepper, Onion'],[null,'','Salsa'],[30,'g','geriebener Käse (optional)'],[null,'','Taco Seasoning']],
+  schritte:['Zwiebel, Paprika und Ground Beef krümelig anbraten.','Beans, Salsa und Taco Seasoning dazu, kurz köcheln.','Auf Salat oder pur, mit wenig Käse.']},
+ {id:'usa_chickenfajita',wk:'USA',cat:'Mittag',name:'Chicken Fajita Pan (selbst)',kcal:560,ew:45,zeit:'20 Min',
+  zutaten:[[200,'g','Chicken breast'],[null,'','Bell Peppers & Onion'],[1,'','Corn-Tortilla'],[null,'','Salsa / Pico'],[1,'TL','Öl']],
+  schritte:['Chicken in Streifen scharf anbraten, herausnehmen.','Paprika und Zwiebel in 1 TL Öl braten.','Chicken zurück, würzen; in 1 Tortilla mit Salsa.']},
+ {id:'usa_tunaplate',wk:'USA',cat:'Mittag',name:'Tuna & White Bean Salad (selbst)',kcal:450,ew:40,zeit:'10 Min',
+  zutaten:[[1,'Dose','Tuna (in water, 150 g)'],[100,'g','White Beans (cannellini)'],[null,'','Salat, Tomate, Gurke'],[1,'EL','Olive Oil + Vinegar']],
+  schritte:['Tuna abtropfen lassen.','Mit White Beans und Gemüse mischen.','Öl und Essig darüber, salzen.']},
  {id:'usa_chipotle',wk:'USA',cat:'Mittag',name:'Chipotle-Bowl (auswärts)',kcal:650,ew:45,zeit:'to go',
   zutaten:[[1,'','Bowl mit Chicken oder Barbacoa'],[null,'','½ Portion Brown Rice'],[null,'','Black Beans'],[null,'','Fajita-Gemüse & Salat (lettuce)'],[null,'','Tomaten-Salsa']],
   schritte:['Bowl statt Burrito wählen (spart die große Tortilla).','Fleisch + halbe Portion Reis + Bohnen + Gemüse + Salsa.','Weglassen: Käse, Sour Cream, Queso, Guac und die Chips.']},
@@ -925,6 +937,15 @@ const RECIPES=[
  {id:'usa2_yogurtpb',wk:'USA2',cat:'Frühstück',name:'Greek Yogurt, PB & Banana',kcal:350,ew:22,zeit:'3 Min',
   zutaten:[[200,'g','fettarmer Greek Yogurt'],[1,'EL','Peanut Butter'],[0.5,'','Banane'],[1,'TL','Zimt']],
   schritte:['Greek Yogurt in eine Schale geben.','Peanut Butter und Zimt unterrühren.','Banane in Scheiben darauf.']},
+ {id:'usa2_sheetpan',wk:'USA2',cat:'Mittag',name:'Sheet-Pan Chicken & Veggies (selbst)',kcal:620,ew:48,zeit:'30 Min',
+  zutaten:[[200,'g','Chicken breast'],[300,'g','Gemüse (Bell Pepper, Broccoli, Onion)'],[150,'g','kleine Kartoffeln'],[1,'EL','Öl'],[null,'','Salz, Pfeffer, Paprika']],
+  schritte:['Ofen auf 200 °C (400 °F) vorheizen.','Chicken, Gemüse und Kartoffeln mit Öl und Gewürzen aufs Blech.','20–25 Min backen, einmal wenden.']},
+ {id:'usa2_beefbroccoli',wk:'USA2',cat:'Mittag',name:'Beef & Broccoli (selbst)',kcal:600,ew:45,zeit:'20 Min',
+  zutaten:[[180,'g','Beef Strips (lean)'],[250,'g','Broccoli'],[60,'g','Rice (roh)'],[2,'EL','Soy Sauce'],[1,'TL','Öl']],
+  schritte:['Rice kochen.','Beef Strips in 1 TL Öl scharf anbraten, herausnehmen.','Broccoli anbraten, Beef und Soy Sauce dazu, mit Rice servieren.']},
+ {id:'usa2_burritobowl',wk:'USA2',cat:'Mittag',name:'Chicken Burrito Bowl (selbst)',kcal:620,ew:45,zeit:'20 Min',
+  zutaten:[[200,'g','Chicken breast'],[60,'g','Rice (roh)'],[100,'g','Black Beans'],[null,'','Bell Pepper, Lettuce'],[null,'','Salsa']],
+  schritte:['Rice kochen.','Chicken in Streifen anbraten, Paprika dazu.','Mit Rice, Beans, Salsa und Salat als Bowl anrichten.']},
  {id:'usa2_subway',wk:'USA2',cat:'Mittag',name:'Sub-Shop Order (auswärts)',kcal:450,ew:30,zeit:'auswärts',
   zutaten:[[null,'','6-inch Sub mit Turkey oder Chicken auf Wheat'],[null,'','extra Veggies (Salat, Tomate, Gurke, Paprika, Jalapeños)'],[null,'','Mustard oder Vinegar statt Mayo'],[null,'','kein Käse, keine Chips']],
   schritte:['6-inch statt Footlong, Wheat-Bread.','Mager: Turkey oder Chicken, ordentlich Gemüse drauf.','Senf oder Essig statt Mayo; Chips und Cookie weglassen.']},
@@ -984,30 +1005,30 @@ const WEEKS={
    ['Gemüse & Obst',[['Paprika',4,'Stück'],['Zucchini',1,''],['Brokkoli',1,'Kopf'],['Champignons',200,'g'],['Tomaten',400,'g'],['Gurken',2,''],['Zwiebeln',2,''],['Salat',1,'Kopf'],['Bananen',2,''],['Beeren',350,'g'],['Äpfel',2,'']]],
    ['Fett & Würze',[['Raps- und Olivenöl',null,''],['Walnüsse',40,'g'],['Mandeln',100,'g'],['Kürbiskerne',50,'g'],['Honig',null,''],['Essig',null,''],['Zitrone',1,'Stück'],['Salz, Pfeffer, Paprikapulver, Zimt',null,''],['Proteinpulver (optional)',null,'']]]]},
  USA:{plan:[
-   ['Mo','usa_greek','usa_chipotle','usa_rotisserie','Beef Jerky (lean) + Apfel'],
-   ['Di','usa_eggs','usa_bbq','usa_turkeybowl','Greek Yogurt + Berries'],
-   ['Mi','usa_cottage','usa_fajitas','usa_saladbar','String Cheese + Baby Carrots'],
-   ['Do','usa_greek','usa_burger','usa_rotisserie','Protein Shake'],
-   ['Fr','usa_eggs','usa_chipotle','usa_turkeybowl','Apfel + 1 EL Peanut Butter'],
-   ['Sa','usa_cottage','usa_bbq','usa_saladbar','Greek Yogurt + Berries'],
-   ['So','usa_greek','usa_fajitas','usa_rotisserie','Baby Carrots + Hummus']],
+   ['Mo','usa_greek','usa_chickenrice','usa_rotisserie','Beef Jerky (lean) + Apfel'],
+   ['Di','usa_eggs','usa_beefskillet','usa_turkeybowl','Greek Yogurt + Berries'],
+   ['Mi','usa_cottage','usa_chickenfajita','usa_saladbar','String Cheese + Baby Carrots'],
+   ['Do','usa_greek','usa_tunaplate','usa_rotisserie','Protein Shake'],
+   ['Fr','usa_eggs','usa_chickenrice','usa_turkeybowl','Apfel + 1 EL Peanut Butter'],
+   ['Sa','usa_cottage','usa_beefskillet','usa_saladbar','Greek Yogurt + Berries'],
+   ['So','usa_greek','usa_chickenfajita','usa_rotisserie','Baby Carrots + Hummus']],
   shop:[
-   ['Protein',[['Greek Yogurt 0%',1,'große Wanne'],['Cottage Cheese low-fat',1,'Wanne'],['Eggs',12,'Stück'],['Chicken breast',400,'g'],['93/7 Ground Turkey',400,'g'],['Deli/Smoked Turkey',200,'g'],['Rotisserie Chicken',1,'Stück'],['Canned Tuna (in water)',2,'Dosen'],['Beef Jerky (lean)',1,'Beutel'],['String Cheese',1,'Packung']]],
-   ['Beilagen & Vorrat',[['Oats',300,'g'],['Brown Rice',1,'Packung'],['Black Beans',2,'Dosen'],['Corn Tortillas',1,'Packung'],['kleine Kartoffeln / Sweet Potato',700,'g']]],
-   ['Gemüse & Obst',[['Bell Peppers',4,'Stück'],['Onions',2,''],['Salad / Lettuce',2,'Beutel'],['Tomaten',400,'g'],['Steamer Veg Bags (Broccoli)',3,'Beutel'],['Baby Carrots',1,'Beutel'],['Berries',350,'g'],['Äpfel',5,''],['Bananen',3,'']]],
+   ['Protein',[['Greek Yogurt 0%',1,'große Wanne'],['Cottage Cheese low-fat',1,'Wanne'],['Eggs',12,'Stück'],['Chicken breast',1000,'g'],['Lean Ground Beef (93/7)',400,'g'],['93/7 Ground Turkey',400,'g'],['Deli/Smoked Turkey',200,'g'],['Rotisserie Chicken',1,'Stück'],['Canned Tuna (in water)',2,'Dosen'],['Beef Jerky (lean)',1,'Beutel'],['String Cheese',1,'Packung']]],
+   ['Beilagen & Vorrat',[['Oats',300,'g'],['Brown Rice',1,'Packung'],['Black Beans',3,'Dosen'],['White Beans (cannellini)',1,'Dose'],['Corn Tortillas',1,'Packung'],['kleine Kartoffeln / Sweet Potato',700,'g']]],
+   ['Gemüse & Obst',[['Bell Peppers',6,'Stück'],['Onions',3,''],['Salad / Lettuce',2,'Beutel'],['Tomaten',400,'g'],['Steamer Veg Bags (Broccoli)',3,'Beutel'],['Baby Carrots',1,'Beutel'],['Berries',350,'g'],['Äpfel',5,''],['Bananen',3,'']]],
    ['Fett & Würze',[['Olive Oil',null,''],['Salsa / Pico',null,''],['Peanut Butter',null,''],['Almonds',100,'g'],['Hummus',1,'Becher'],['Protein Powder',null,''],['Taco Seasoning, Salz, Pfeffer',null,'']]]]},
  USA2:{plan:[
-   ['Mo','usa2_oatmeal','usa2_subway','usa2_steak','Beef Jerky (lean) + Apfel'],
-   ['Di','usa2_burrito','usa2_grainbowl','usa2_salmon','Greek Yogurt + Berries'],
+   ['Mo','usa2_oatmeal','usa2_sheetpan','usa2_steak','Beef Jerky (lean) + Apfel'],
+   ['Di','usa2_burrito','usa2_beefbroccoli','usa2_salmon','Greek Yogurt + Berries'],
    ['Mi','usa2_yogurtpb','usa2_chili','usa2_shrimp','String Cheese + Baby Carrots'],
-   ['Do','usa2_oatmeal','usa2_pizza','usa2_steak','Protein Shake'],
-   ['Fr','usa2_burrito','usa2_subway','usa2_salmon','Apfel + 1 EL Peanut Butter'],
-   ['Sa','usa2_yogurtpb','usa2_grainbowl','usa2_shrimp','Greek Yogurt + Berries'],
+   ['Do','usa2_oatmeal','usa2_burritobowl','usa2_steak','Protein Shake'],
+   ['Fr','usa2_burrito','usa2_sheetpan','usa2_salmon','Apfel + 1 EL Peanut Butter'],
+   ['Sa','usa2_yogurtpb','usa2_beefbroccoli','usa2_shrimp','Greek Yogurt + Berries'],
    ['So','usa2_oatmeal','usa2_chili','usa2_steak','Baby Carrots + Hummus']],
   shop:[
-   ['Protein',[['Greek Yogurt 0%',1,'große Wanne'],['Eggs',12,'Stück'],['93/7 Ground Turkey',400,'g'],['Sirloin Steak (lean)',400,'g'],['Salmon Fillet',360,'g'],['Shrimp',400,'g'],['Grilled/Deli Chicken',300,'g'],['Beef Jerky (lean)',1,'Beutel'],['String Cheese',1,'Packung'],['Protein Powder',null,'']]],
+   ['Protein',[['Greek Yogurt 0%',1,'große Wanne'],['Eggs',12,'Stück'],['Chicken breast',700,'g'],['93/7 Ground Turkey',400,'g'],['Sirloin / Beef Strips (lean)',900,'g'],['Salmon Fillet',360,'g'],['Shrimp',400,'g'],['Beef Jerky (lean)',1,'Beutel'],['String Cheese',1,'Packung'],['Protein Powder',null,'']]],
    ['Beilagen & Vorrat',[['Oats',300,'g'],['Brown Rice / Quinoa',1,'Packung'],['Black & Kidney Beans',3,'Dosen'],['Canned Tomatoes',1,'Dose'],['kleine Kartoffeln',700,'g'],['kleine Tortillas',1,'Packung']]],
-   ['Gemüse & Obst',[['Bell Peppers',4,'Stück'],['Onions',2,''],['Asparagus / Broccoli',400,'g'],['Frozen Stir-Fry Veg',2,'Beutel'],['Salad / Lettuce',2,'Beutel'],['Tomaten',400,'g'],['Baby Carrots',1,'Beutel'],['Berries',350,'g'],['Bananen',4,''],['Äpfel',4,'']]],
+   ['Gemüse & Obst',[['Bell Peppers',6,'Stück'],['Onions',3,''],['Asparagus / Broccoli',700,'g'],['Frozen Stir-Fry Veg',2,'Beutel'],['Salad / Lettuce',2,'Beutel'],['Tomaten',400,'g'],['Baby Carrots',1,'Beutel'],['Berries',350,'g'],['Bananen',4,''],['Äpfel',4,'']]],
    ['Fett & Würze',[['Olive Oil',null,''],['Peanut Butter',null,''],['Salsa',null,''],['Soy Sauce',null,''],['Almonds',100,'g'],['Hummus',1,'Becher'],['Lemon',1,'Stück'],['Chili-/Taco-Gewürz, Salz, Pfeffer',null,'']]]]}
 };
 /* Bestell-Strategien fürs Auswärtsessen in Texas/USA */
@@ -1052,7 +1073,7 @@ function renderKueche(){
   $('weekmenu').innerHTML=ctrl+'<table><tr><th>Tag</th><th>Frühstück</th><th>Mittag</th><th>Abend</th><th>Snack</th></tr>'+
     WK.plan.map(w=>`<tr><td class="mono"><b>${w[0]}</b></td><td>${recMap[w[1]].name}</td><td>${recMap[w[2]].name}</td><td>${recMap[w[3]].name}</td><td class="hint">${w[4]}</td></tr>`).join('')+'</table>'+
     '<p class="hint" style="margin:8px 0 0">'+(isUSA
-      ? 'Gerichte aus dem US-Supermarkt plus Restaurant-Bestellungen (auswärts). Grob 1.700–1.900 kcal pro Tag mit viel Eiweiß – ideal für die drei Wochen Texas. USA 1 und USA 2 zum Abwechseln.'
+      ? 'Alle Mahlzeiten – auch mittags – zum Selberkochen aus US-Supermarkt-Zutaten. Die „(auswärts)"-Gerichte findest du zusätzlich in den Rezepten für Tage unterwegs. Grob 1.700–1.900 kcal pro Tag mit viel Eiweiß. USA 1 und USA 2 zum Abwechseln.'
       : 'Pro Person rund 1.700–1.900 kcal am Tag mit viel Eiweiß. Deine Frau isst dieselben Gerichte – wenn sie weniger braucht, nimmt sie einfach etwas weniger Beilage. Snacks sind Kür, nur bei echtem Hunger.')+'</p>'+
     (isUSA
       ? '<div style="margin-top:14px"><div class="flowlbl">Unterwegs in Texas – so bestellst du</div><div style="font-size:14px">'+
