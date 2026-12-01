@@ -530,7 +530,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
 
 <script>
 /* ---------------- Speicher ---------------- */
-const APP_VERSION='1.16.0';
+const APP_VERSION='1.16.1';
 const KEY='abnehmprojekt:state:v1';
 let mem=null;
 const DB={
@@ -914,7 +914,38 @@ const RECIPES=[
   schritte:['Schenkel würzen, Air Fryer 190 °C ~20–22 Min, einmal wenden – schön knusprig.','Salat mit Öl und Essig anmachen.','Zusammen servieren.']},
  {id:'af_gemuese',wk:'AF',cat:'Abend',name:'Air-Fryer Ofengemüse + Harzer',kcal:430,ew:34,zeit:'20 Min',
   zutaten:[[400,'g','Gemüse (Blumenkohl, Paprika, Zucchini, Champignons)'],[1,'EL','Olivenöl'],[100,'g','Harzer Käse oder Light-Feta'],[1,'Scheibe','Vollkornbrot'],[null,'','Salz, Pfeffer, Paprika']],
-  schritte:['Gemüse mit 1 EL Öl und Gewürzen mischen, Air Fryer 200 °C ~15 Min (zwischendurch schütteln).','Mit Harzer oder Feta und einer Scheibe Brot servieren.','Fertig.']}
+  schritte:['Gemüse mit 1 EL Öl und Gewürzen mischen, Air Fryer 200 °C ~15 Min (zwischendurch schütteln).','Mit Harzer oder Feta und einer Scheibe Brot servieren.','Fertig.']},
+ // ---- Woche Airfryer 2 ----
+ {id:'af2_skyr',wk:'AF2',cat:'Frühstück',name:'Skyr-Beeren-Schale',kcal:400,ew:33,zeit:'5 Min',
+  zutaten:[[250,'g','Skyr'],[40,'g','Haferflocken'],[100,'g','Beeren (TK ok)'],[1,'TL','Zimt']],
+  schritte:['Skyr in eine Schale geben.','Haferflocken und Zimt unterrühren.','Beeren darauf – fertig.']},
+ {id:'af2_proteinoats',wk:'AF2',cat:'Frühstück',name:'Protein-Haferbrei',kcal:390,ew:30,zeit:'8 Min',
+  zutaten:[[40,'g','Haferflocken'],[1,'','Scoop Proteinpulver (~30 g)'],[1,'','Banane'],[1,'TL','Zimt'],[200,'ml','Wasser oder Milch']],
+  schritte:['Haferflocken mit Wasser/Milch aufkochen, 3–4 Min quellen lassen.','Vom Herd nehmen, Proteinpulver unterrühren.','Banane und Zimt darauf.']},
+ {id:'af2_eggbacon',wk:'AF2',cat:'Frühstück',name:'Air-Fryer Eier & Truthahn-Speck',kcal:340,ew:30,zeit:'12 Min',
+  zutaten:[[3,'','Eier'],[2,'Scheiben','Truthahn-Speck (Turkey Bacon)'],[1,'','Tomate'],[null,'','Salz, Pfeffer']],
+  schritte:['Eier in eine kleine ofenfeste Form schlagen, Truthahn-Speck dazulegen.','Air Fryer 180 °C, 8–10 Min, bis die Eier stocken.','Mit Tomate servieren.']},
+ {id:'af2_nuggets',wk:'AF2',cat:'Mittag',name:'Air-Fryer Hähnchen-Nuggets (selbst)',kcal:520,ew:50,zeit:'20 Min',
+  zutaten:[[200,'g','Hähnchenbrust (Stücke)'],[1,'','Ei'],[20,'g','gemahlene Haferflocken + Parmesan'],[null,'','großer Salat oder Gemüse'],[null,'','Paprika, Salz, Pfeffer']],
+  schritte:['Hähnchenstücke in verquirltem Ei, dann in der Haferflocken-Parmesan-Panade wälzen.','Air Fryer 190 °C, 12–14 Min, einmal wenden – goldbraun.','Mit Salat oder Gemüse servieren.']},
+ {id:'af2_putenschnitzel',wk:'AF2',cat:'Mittag',name:'Air-Fryer Putenschnitzel + Kartoffeln',kcal:600,ew:50,zeit:'25 Min',
+  zutaten:[[180,'g','Putenschnitzel'],[20,'g','Semmelbrösel oder gem. Haferflocken'],[250,'g','Kartoffeln (Spalten)'],[1,'EL','Öl'],[null,'','Salz, Pfeffer, Paprika']],
+  schritte:['Kartoffelspalten mit Öl und Gewürzen, Air Fryer 200 °C ~12 Min.','Schnitzel panieren, dazulegen, weitere 10–12 Min bei 190 °C, einmal wenden.','Zusammen servieren.']},
+ {id:'af2_lachsbowl',wk:'AF2',cat:'Mittag',name:'Air-Fryer Lachs-Bowl',kcal:620,ew:42,zeit:'20 Min',
+  zutaten:[[180,'g','Lachsfilet'],[60,'g','Reis (roh)'],[250,'g','Gemüse (Brokkoli, Paprika)'],[1,'EL','Sojasauce'],[0.5,'','Zitrone']],
+  schritte:['Reis kochen.','Lachs und Gemüse im Air Fryer 180 °C, 10–12 Min.','Als Bowl mit Reis anrichten, Sojasauce und Zitrone darüber.']},
+ {id:'af2_haehnchenspiesse',wk:'AF2',cat:'Mittag',name:'Air-Fryer Hähnchen-Gemüse-Spieße',kcal:560,ew:48,zeit:'20 Min',
+  zutaten:[[220,'g','Hähnchenbrust (Würfel)'],[null,'','Paprika, Zucchini, Zwiebel (Stücke)'],[150,'g','kleine Kartoffeln'],[1,'EL','Öl'],[null,'','Paprika, Salz, Pfeffer']],
+  schritte:['Hähnchen und Gemüse abwechselnd auf Spieße stecken, mit Öl und Gewürzen.','Kartoffeln dazu, Air Fryer 190 °C ~16–18 Min, einmal wenden.','Fertig, wenn das Hähnchen durch ist.']},
+ {id:'af2_suesskartoffel',wk:'AF2',cat:'Abend',name:'Air-Fryer Süßkartoffel-Pommes + Ei & Dip',kcal:500,ew:33,zeit:'25 Min',
+  zutaten:[[250,'g','Süßkartoffel (Pommes)'],[2,'','Eier'],[150,'g','Hüttenkäse (Dip)'],[1,'TL','Öl'],[null,'','Paprika, Salz, Pfeffer, Schnittlauch']],
+  schritte:['Süßkartoffel-Sticks mit 1 TL Öl und Gewürzen, Air Fryer 200 °C ~18 Min (schütteln).','Eier die letzten Minuten in einer kleinen Form mitgaren oder als Spiegelei braten.','Hüttenkäse mit Schnittlauch als Dip dazu.']},
+ {id:'af2_paprika',wk:'AF2',cat:'Abend',name:'Air-Fryer gefüllte Paprika',kcal:470,ew:40,zeit:'25 Min',
+  zutaten:[[2,'','Paprika (groß)'],[150,'g','mageres Putenhack'],[40,'g','Reis (roh)'],[30,'g','geriebener Käse'],[null,'','Zwiebel, Tomatenmark, Gewürze']],
+  schritte:['Reis vorkochen, mit angebratenem Putenhack, Zwiebel und Gewürzen mischen.','Paprikahälften füllen, Käse darüber.','Air Fryer 180 °C, 12–15 Min, bis die Paprika weich ist.']},
+ {id:'af2_garnelen',wk:'AF2',cat:'Abend',name:'Air-Fryer Garnelen + Gemüse',kcal:420,ew:42,zeit:'15 Min',
+  zutaten:[[200,'g','Garnelen (geschält)'],[300,'g','Gemüse (Zucchini, Paprika, Brokkoli)'],[1,'EL','Olivenöl'],[null,'','Knoblauch, Salz, Pfeffer'],[0.5,'','Zitrone']],
+  schritte:['Gemüse mit Öl und Gewürzen, Air Fryer 200 °C ~8 Min.','Garnelen dazu, weitere 5–6 Min bei 180 °C.','Mit Zitrone beträufeln.']}
 ];
 const recMap={}; RECIPES.forEach(r=>recMap[r.id]=r);
 const SNACKS=[
@@ -964,7 +995,20 @@ const WEEKS={
    ['Eiweiß',[['Magerquark',750,'g'],['Skyr',700,'g'],['Eier',12,'Stück'],['Hähnchenbrust',400,'g'],['Putenbrust',220,'g'],['mageres Hackfleisch',500,'g'],['Lachsfilet',360,'g'],['Seelachs-/Kabeljaufilet',600,'g'],['Hähnchenschenkel',4,'Stück'],['Koch-/Putenaufschnitt',120,'g'],['Harzer Käse',2,'Pk.'],['Hüttenkäse',100,'g']]],
    ['Beilagen & Vorrat',[['Haferflocken',300,'g'],['Vollkornbrot',1,'Laib'],['Kartoffeln',1000,'g'],['Semmelbrösel',null,'']]],
    ['Gemüse & Obst',[['Paprika',5,'Stück'],['Zucchini',2,''],['Brokkoli',1,'Kopf'],['Blumenkohl',1,'Kopf'],['Champignons',200,'g'],['Tomaten',400,'g'],['Zwiebeln',3,''],['Salat',2,'Köpfe'],['Spinat',100,'g'],['Gurke',1,''],['Beeren',350,'g'],['Äpfel',5,''],['Zitrone',2,'Stück']]],
-   ['Fett & Würze',[['Raps- und Olivenöl',null,''],['Mandeln',100,'g'],['Senf, Essig',null,''],['Salz, Pfeffer, Paprikapulver, Zimt, Knoblauch',null,''],['Proteinpulver (optional)',null,''],['Silikon-Muffinförmchen (einmalig)',null,'']]]]}
+   ['Fett & Würze',[['Raps- und Olivenöl',null,''],['Mandeln',100,'g'],['Senf, Essig',null,''],['Salz, Pfeffer, Paprikapulver, Zimt, Knoblauch',null,''],['Proteinpulver (optional)',null,''],['Silikon-Muffinförmchen (einmalig)',null,'']]]]},
+ AF2:{plan:[
+   ['Mo','af2_skyr','af2_nuggets','af2_suesskartoffel','Apfel + 20 g Mandeln'],
+   ['Di','af2_proteinoats','af2_lachsbowl','af2_paprika','150 g Skyr mit Beeren'],
+   ['Mi','af2_eggbacon','af2_putenschnitzel','af2_garnelen','Harzer Käse mit Tomate'],
+   ['Do','af2_skyr','af2_haehnchenspiesse','af2_suesskartoffel','Proteinshake'],
+   ['Fr','af2_proteinoats','af2_nuggets','af2_paprika','Gemüsesticks + Hüttenkäse'],
+   ['Sa','af2_eggbacon','af2_lachsbowl','af2_garnelen','Apfel + 20 g Mandeln'],
+   ['So','af2_skyr','af2_putenschnitzel','af2_suesskartoffel','150 g Skyr mit Beeren']],
+  shop:[
+   ['Eiweiß',[['Skyr',1000,'g'],['Eier',15,'Stück'],['Hähnchenbrust',600,'g'],['Putenschnitzel',400,'g'],['mageres Putenhack',300,'g'],['Lachsfilet',360,'g'],['Garnelen',400,'g'],['Hüttenkäse',450,'g'],['Harzer Käse',1,'Pk.'],['Truthahn-Speck',1,'Pk.'],['Proteinpulver',null,'']]],
+   ['Beilagen & Vorrat',[['Haferflocken',250,'g'],['Reis',1,'Packung'],['Süßkartoffel',800,'g'],['Kartoffeln',400,'g'],['Semmelbrösel / Parmesan',null,''],['Tomatenmark',1,'Dose']]],
+   ['Gemüse & Obst',[['Paprika',6,'Stück'],['Zucchini',2,''],['Brokkoli',1,'Kopf'],['Tomaten',400,'g'],['Zwiebeln',2,''],['Salat',2,'Köpfe'],['Beeren',350,'g'],['Bananen',3,''],['Äpfel',4,''],['Zitrone',1,'Stück']]],
+   ['Fett & Würze',[['Raps- und Olivenöl',null,''],['Mandeln',100,'g'],['Sojasauce',null,''],['Salz, Pfeffer, Paprikapulver, Zimt, Knoblauch',null,''],['Proteinpulver (optional)',null,'']]]]}
 };
 /* Tipps für den Air Fryer */
 const AF_TIPPS=[
@@ -989,7 +1033,7 @@ const fmtShop=(n,u)=>{ if(n==null) return '';
   const num=Number.isInteger(v)?''+v:(''+(Math.round(v*10)/10)).replace('.',',');
   return num+(unit?' '+unit:''); };
 function renderKueche(){
-  const per=S.personen||2; let wk=(S.menuwoche&&WEEKS[S.menuwoche])?S.menuwoche:'A'; const WK=WEEKS[wk]; const isAF=(wk==='AF');
+  const per=S.personen||2; let wk=(S.menuwoche&&WEEKS[S.menuwoche])?S.menuwoche:'A'; const WK=WEEKS[wk]; const isAF=(wk==='AF'||wk==='AF2');
   const catH=t=>`<div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 6px;font-weight:500">${t}</div>`;
 
   $('ampel').innerHTML='<div class="ampel">'+AMPEL.map(a=>
@@ -1001,7 +1045,8 @@ function renderKueche(){
     <span>Menü <span class="seg">
       <button data-wk="A" aria-pressed="${wk==='A'}">Woche A</button>
       <button data-wk="B" aria-pressed="${wk==='B'}">Woche B</button>
-      <button data-wk="AF" aria-pressed="${wk==='AF'}">Airfryer</button></span></span>
+      <button data-wk="AF" aria-pressed="${wk==='AF'}">Airfryer 1</button>
+      <button data-wk="AF2" aria-pressed="${wk==='AF2'}">Airfryer 2</button></span></span>
   </div>`;
   $('weekmenu').innerHTML=ctrl+'<table><tr><th>Tag</th><th>Frühstück</th><th>Mittag</th><th>Abend</th><th>Snack</th></tr>'+
     WK.plan.map(w=>`<tr><td class="mono"><b>${w[0]}</b></td><td>${recMap[w[1]].name}</td><td>${recMap[w[2]].name}</td><td>${recMap[w[3]].name}</td><td class="hint">${w[4]}</td></tr>`).join('')+'</table>'+
